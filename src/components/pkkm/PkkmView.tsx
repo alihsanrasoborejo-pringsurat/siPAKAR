@@ -494,7 +494,7 @@ export default function PkkmView({
             <thead>
               <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold">
                 <th className="py-2.5 px-3 w-32">Kode</th>
-                <th className="py-2.5 px-3">Judul Dokumen &amp; Sub-Indikator</th>
+                <th className="py-2.5 px-3">Judul Dokumen</th>
                 <th className="py-2.5 px-3 w-32">Tahun / Tanggal</th>
                 <th className="py-2.5 px-3 w-40">Penanggung Jawab</th>
                 <th className="py-2.5 px-3 w-28">Status</th>
@@ -504,25 +504,19 @@ export default function PkkmView({
             </thead>
             <tbody className="divide-y divide-slate-100">
               {filteredDocs.length > 0 ? (
-                filteredDocs.map((dok) => {
-                  const { subMenuText, subItemText } = resolveSubLabels(dok);
-                  return (
-                    <tr key={dok.id} className="hover:bg-emerald-50/30 transition-colors">
-                      <td className="py-3 px-3 align-top font-mono font-semibold text-emerald-950 whitespace-nowrap">
-                        {dok.kodeDokumen}
-                      </td>
-                      <td className="py-3 px-3 align-top">
-                        <p className="font-semibold text-slate-900">{dok.judulDokumen}</p>
-                        <p className="text-[11px] text-slate-500 mt-0.5">
-                          {subMenuText}
-                          {subItemText !== '-' ? ` · ${subItemText}` : ''}
+                filteredDocs.map((dok) => (
+                  <tr key={dok.id} className="hover:bg-emerald-50/30 transition-colors">
+                    <td className="py-3 px-3 align-top font-mono font-semibold text-emerald-950 whitespace-nowrap">
+                      {dok.kodeDokumen}
+                    </td>
+                    <td className="py-3 px-3 align-top">
+                      <p className="font-semibold text-slate-900">{dok.judulDokumen}</p>
+                      {dok.keterangan && (
+                        <p className="text-[11px] text-slate-600 mt-1 line-clamp-2">
+                          {dok.keterangan}
                         </p>
-                        {dok.keterangan && (
-                          <p className="text-[11px] text-slate-600 mt-1 line-clamp-2">
-                            {dok.keterangan}
-                          </p>
-                        )}
-                      </td>
+                      )}
+                    </td>
                       <td className="py-3 px-3 align-top whitespace-nowrap">
                         <p className="font-medium text-slate-800 font-mono tabular-nums">
                           TP {dok.tahunAjaran}
@@ -631,9 +625,8 @@ export default function PkkmView({
                           )}
                         </div>
                       </td>
-                    </tr>
-                  );
-                })
+                  </tr>
+                ))
               ) : (
                 <tr>
                   <td colSpan={7} className="py-12 px-4 text-center">

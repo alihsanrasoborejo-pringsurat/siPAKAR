@@ -138,6 +138,38 @@ export interface ArsipDigital {
   createdBy: string;
 }
 
+export type ArchiveSourceType =
+  | 'arsip'
+  | 'surat-masuk'
+  | 'surat-keluar'
+  | 'surat-keputusan'
+  | 'pkkm';
+
+export interface UnifiedArchiveItem {
+  uid: string;
+  sourceId: string;
+  sourceType: ArchiveSourceType;
+  sourceLabel: string;
+  sourceTab: string;
+  kode: string;
+  judul: string;
+  deskripsi: string;
+  klasifikasiUtama: string;
+  subKlasifikasi?: string;
+  tahun: number;
+  tanggal: string;
+  infoTambahan: string;
+  tags: string[];
+  fileDoc?: GoogleDriveMetadata;
+  createdAt: string;
+  createdBy: string;
+  rawArsip?: ArsipDigital;
+  rawSuratMasuk?: SuratMasuk;
+  rawSuratKeluar?: SuratKeluar;
+  rawSK?: SuratKeputusan;
+  rawPkkm?: PkkmDokumen;
+}
+
 export interface KlasifikasiSurat {
   kode: string;
   nama: string;

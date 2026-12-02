@@ -11,6 +11,7 @@ import {
   ActivityLog,
   GoogleDriveMetadata,
   DocumentFile,
+  UnifiedArchiveItem,
 } from './types';
 import { getPkkmKomponenByTab } from './data/pkkmStructure';
 import { storageService } from './services/storageService';
@@ -578,6 +579,11 @@ export default function App() {
           {currentTab === 'arsip' && (
             <ArsipDigitalList
               arsipList={arsipList}
+              suratMasukList={suratMasukList}
+              suratKeluarList={suratKeluarList}
+              skList={skList}
+              pkkmList={pkkmList}
+              klasifikasiList={storageService.getKlasifikasi()}
               settings={settings}
               currentUser={currentUser}
               onAddNew={handleOpenAddArsip}
@@ -590,6 +596,36 @@ export default function App() {
                 });
               }}
               onEditBerkas={handleOpenEditBerkasArsip}
+              onViewSourceDocument={(item: UnifiedArchiveItem) => {
+                if (!item.fileDoc) return;
+                handleOpenDocViewer(item.fileDoc, item.judul, item.kode, {
+                  onEditBerkas: () => {
+                    if (item.rawSuratMasuk) handleOpenEditBerkasSuratMasuk(item.rawSuratMasuk);
+                    else if (item.rawSuratKeluar) handleOpenEditBerkasSuratKeluar(item.rawSuratKeluar);
+                    else if (item.rawSK) handleOpenEditBerkasSK(item.rawSK);
+                    else if (item.rawPkkm) handleOpenEditBerkasPkkm(item.rawPkkm);
+                  },
+                  onEditData: () => {
+                    if (item.rawSuratMasuk) handleEditSuratMasuk(item.rawSuratMasuk);
+                    else if (item.rawSuratKeluar) handleEditSuratKeluar(item.rawSuratKeluar);
+                    else if (item.rawSK) handleEditSK(item.rawSK);
+                    else if (item.rawPkkm) handleEditPkkm(item.rawPkkm);
+                  },
+                });
+              }}
+              onEditSourceItem={(item: UnifiedArchiveItem) => {
+                if (item.rawSuratMasuk) handleEditSuratMasuk(item.rawSuratMasuk);
+                else if (item.rawSuratKeluar) handleEditSuratKeluar(item.rawSuratKeluar);
+                else if (item.rawSK) handleEditSK(item.rawSK);
+                else if (item.rawPkkm) handleEditPkkm(item.rawPkkm);
+              }}
+              onEditSourceBerkas={(item: UnifiedArchiveItem) => {
+                if (item.rawSuratMasuk) handleOpenEditBerkasSuratMasuk(item.rawSuratMasuk);
+                else if (item.rawSuratKeluar) handleOpenEditBerkasSuratKeluar(item.rawSuratKeluar);
+                else if (item.rawSK) handleOpenEditBerkasSK(item.rawSK);
+                else if (item.rawPkkm) handleOpenEditBerkasPkkm(item.rawPkkm);
+              }}
+              onNavigateSource={(tabId) => setCurrentTab(tabId)}
               onOpenLoginModal={handleOpenLoginModal}
             />
           )}
